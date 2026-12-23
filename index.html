@@ -186,7 +186,7 @@
       color: var(--primary);
     }
 
-    /* ================= HERO (REDESIGNED - NO AI CARD) ================= */
+    /* ================= HERO ================= */
     .hero {
       display: flex;
       flex-wrap: wrap;
@@ -309,7 +309,7 @@
     .stats div { display: flex; flex-direction: column; }
     .stats b { font-size: 1.2rem; color: var(--primary); font-weight: 700; }
     .stats small { font-size: 0.85rem; color: var(--gray-text); letter-spacing: 0.02em; }
-    
+
     .stats div {
       opacity: 0;
       transform: translateY(16px);
@@ -321,7 +321,7 @@
     .stats div:nth-child(4) { animation-delay: 1.2s; }
     @keyframes statIn { to { opacity: 1; transform: translateY(0); } }
 
-    /* Replaced AI Dashboard Card with a Typographic Focus Panel */
+    /* Typographic Focus Panel */
     .hero-focus-panel {
       flex: 0 0 360px;
       background: linear-gradient(145deg, #ffffff, #f8fafc);
@@ -335,7 +335,6 @@
     .hero-focus-panel:hover {
       transform: translateY(-5px);
     }
-    /* Big decorative quotation mark */
     .hero-focus-panel::before {
       content: '"';
       position: absolute;
@@ -551,10 +550,10 @@
       transform: translateY(-2px);
     }
 
-    /* Projects */
+    /* Projects — balanced 2x2 grid for 4 cards */
     .project-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      grid-template-columns: repeat(2, 1fr);
       gap: 32px;
     }
 
@@ -591,6 +590,7 @@
     }
     .project-card:hover .project-visual::after { opacity: 1; }
 
+    .project-visual.netflix { background: linear-gradient(135deg, #2b090c, #b20710 60%, #e50914); }
     .project-visual.sales { background: linear-gradient(135deg, #0f3b5e, #1e5a7f); }
     .project-visual.queue { background: linear-gradient(135deg, #0b8f8c, #0a6b6a); }
     .project-visual.talent { background: linear-gradient(135deg, #6b3a8f, #8e4ec2); }
@@ -950,6 +950,10 @@
       .about-grid { flex-direction: column; }
     }
 
+    @media (max-width: 780px) {
+      .project-grid { grid-template-columns: 1fr; }
+    }
+
     @media (max-width: 720px) {
       .navbar { padding: 16px 20px; }
       .navbar nav { display: none; }
@@ -1043,7 +1047,7 @@
       </div>
     </div>
 
-    <!-- NEW: Replaced AI Dashboard Card with a Typographic Focus Panel -->
+    <!-- Typographic Focus Panel -->
     <div class="hero-focus-panel tilt">
       <div class="focus-content">
         <p>I don't just build dashboards — I build bridges between complex data and clear business decisions.</p>
@@ -1075,9 +1079,9 @@
       <div class="about-text">
         <p>
           I'm an entry-level Data Analyst with a B.Sc. in Information Technology and hands-on experience
-          in Power BI, SQL, Excel, Python and Tableau. I've built end-to-end dashboards covering talent
-          analytics and sales performance, including data cleaning, data modeling, DAX measures and
-          KPI reporting.
+          in Power BI, SQL, Excel, Python and Tableau. I've built end-to-end dashboards covering Netflix
+          catalog analytics, talent analytics and sales performance, including data cleaning, data
+          modeling, DAX measures and KPI reporting.
         </p>
         <p>
           I combine analytical skills with a web development background in HTML, CSS, JavaScript and
@@ -1138,7 +1142,7 @@
       <article class="skill-card tilt">
         <div class="icon"><i class="fa-solid fa-chart-column"></i></div>
         <h3>Power BI & Tableau</h3>
-        <p>DAX, Power Query, Data Modeling, Dashboard Development, KPI Reporting and Data Visualization.</p>
+        <p>DAX, Power Query, Data Modeling (Star Schema), Dashboard Development, KPI Reporting and Data Visualization.</p>
         <div class="meter"><i data-width="86%"></i></div>
       </article>
 
@@ -1153,6 +1157,7 @@
     <div class="tool-list reveal">
       <span>Power Query</span>
       <span>DAX</span>
+      <span>Star Schema</span>
       <span>Pandas</span>
       <span>NumPy</span>
       <span>Matplotlib</span>
@@ -1174,6 +1179,32 @@
     </div>
 
     <div class="project-grid stagger">
+      <!-- Netflix Content Analysis Dashboard (NEW) -->
+      <article class="project-card tilt">
+        <div class="project-visual netflix">
+          <div class="pv-title">NETFLIX ANALYTICS</div>
+          <div class="pv-chart">
+            <i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+        <div class="project-body">
+          <span class="tag">Power BI • DAX • Star Schema</span>
+          <h3>Netflix Content Analysis Dashboard</h3>
+          <p>
+            Interactive dark-themed Power BI dashboard analyzing 8,807 Netflix titles across
+            122 nations (1925–2021) with dynamic DAX titles and live Global vs. India insights.
+          </p>
+          <ul>
+            <li>Engineered dynamic uppercase DAX titles and live Key Insights cards</li>
+            <li>Modeled star schema with Country, Rating, Type &amp; Year slicers</li>
+            <li>Uncovered India's #2 rank (1,046 titles) &amp; 92.0% Movie skew</li>
+          </ul>
+          <a class="project-link" href="https://github.com/Abi-1429/netflix-powerbi-dashboard" target="_blank" rel="noopener noreferrer">
+            View Project →
+          </a>
+        </div>
+      </article>
+
       <!-- LinkedIn Talent Analytics Dashboard -->
       <article class="project-card tilt">
         <div class="project-visual talent">
@@ -1308,7 +1339,7 @@
         <h2>Ready to explore my profile?</h2>
         <p>View my resume to learn more about my education, technical skills, training and projects.</p>
       </div>
-      <a class="btn primary magnetic" href="Abirami_Resume.pdf" target="_blank">View Resume ↗</a>
+      <a class="btn primary magnetic" href="Abirami_Resume.pdf" target="_blank" rel="noopener noreferrer">View Resume ↗</a>
     </div>
   </section>
 
@@ -1460,16 +1491,6 @@ function showToast(msg) {
   toast.classList.add('show');
   setTimeout(() => toast.classList.remove('show'), 2600);
 }
-
-document.querySelectorAll('.cert-btn').forEach(btn => {
-  btn.addEventListener('click', function (e) {
-    if (this.getAttribute('href') === '#') {
-      e.preventDefault();
-      showToast('Add your certificate link here');
-    }
-  });
-});
 </script>
-
 </body>
 </html>
